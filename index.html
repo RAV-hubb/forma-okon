@@ -796,6 +796,13 @@
                     <button id="paySelectedPlanBtn" onclick="openPaymentLink()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-sm transition">
                         💳 Оплатить 6 месяцев — 3 350 ₽ (экономия 844 ₽)
                     </button>
+                    <div style="text-align: center; margin-top: 10px; font-size: 11px; color: #64748b; line-height: 1.4;">
+    Нажимая кнопку оплаты, вы соглашаетесь с условиями 
+    <a href="https://rav-hubb.github.io/forma-okon/legal.html" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">
+        публичной оферты, реквизитами ИП и политикой конфиденциальности
+    </a>
+</div>
+
                     <div class="flex gap-2">
                         <input type="text" id="proActivationCode" placeholder="Код активации (напр. FORMA-6M)" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs outline-none bg-white">
                         <button onclick="activateProByCode()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">
@@ -4066,7 +4073,16 @@
                     for (let r of regs) { r.unregister(); }
                 }).catch(() => {});
             }
-        });
+        });   
+
     </script>
+    <footer style="text-align: center; padding: 16px 12px 28px; font-size: 12px; color: #64748b;">
+    <div>ИП Рожкова М.А. · ИНН 540446204272 · ОГРНИП 322508100361288</div>
+    <div style="margin-top: 4px;">
+        <a href="https://rav-hubb.github.io/forma-okon/legal.html" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">
+            Реквизиты, тарифы, публичная оферта и политика конфиденциальности
+        </a>
+    </div>
+</footer>
 </body>
 </html>
