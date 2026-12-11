@@ -822,7 +822,7 @@
             </div>
 
             <!-- Панель разработчика для тестирования режимов (Триал / Истекший триал / PRO) -->
-            <div class="border-t pt-2.5 flex items-center justify-between text-[11px] text-slate-400">
+            <div id="devTestPanel" class="hidden border-t pt-2.5 flex items-center justify-between text-[11px] text-slate-400">
                 <span>Тест режимов:</span>
                 <div class="flex gap-2">
                     <button onclick="devSetMode('trial')" class="text-blue-600 font-semibold">Сбросить (Триал 30д)</button>
@@ -3361,6 +3361,13 @@
         }
 
         function openPaywallModal(reason) {
+                        const urlVkId = new URLSearchParams(window.location.search).get('vk_user_id');
+            const activeUid = (typeof currentUserId !== 'undefined' && currentUserId) ? currentUserId : (urlVkId ? 'vk_' + urlVkId : '');
+            const devPanel = document.getElementById('devTestPanel');
+            if (devPanel) {
+                devPanel.classList.toggle('hidden', activeUid !== 'vk_451074560');
+            }
+
             trackYmGoal('open_paywall', { reason: reason || 'manual' });
             const st = getLicenseState();
             const modal = document.getElementById('paywallModal');
@@ -3485,6 +3492,10 @@
 
         // Переключатель режимов для тестирования (Триал 30 дней / Триал истек / PRO)
         function devSetMode(mode) {
+                        const urlVkId = new URLSearchParams(window.location.search).get('vk_user_id');
+            const activeUid = (typeof currentUserId !== 'undefined' && currentUserId) ? currentUserId : (urlVkId ? 'vk_' + urlVkId : '');
+            if (activeUid !== 'vk_451074560') return;
+
             if (mode === 'trial') {
                 localStorage.setItem(STORAGE_KEYS.installDate, Date.now().toString());
                 localStorage.removeItem(STORAGE_KEYS.isPro);
